@@ -1,44 +1,87 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# Frontend web do Proffy
 
-## Available Scripts
+Interface web criada com React para cadastro de professores e busca de aulas disponíveis.
 
-In the project directory, you can run:
+## Objetivos
 
-### `yarn start`
+- Apresentar a plataforma Proffy aos usuários.
+- Permitir que professores divulguem suas matérias, preços e horários.
+- Permitir que alunos filtrem professores por matéria, dia da semana e horário.
+- Direcionar o aluno ao WhatsApp do professor selecionado.
+- Registrar a conexão realizada através da API.
 
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+O projeto foi inicializado com Create React App.
 
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
+## Funcionalidades
 
-### `yarn test`
+### Página inicial
 
-Launches the test runner in the interactive watch mode.<br />
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+A landing page apresenta as ações principais:
 
-### `yarn build`
+- **Estudar**: abre a lista de professores disponíveis.
+- **Dar aulas**: abre o formulário de cadastro.
+- Exibe o total de conexões já registradas.
 
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Cadastro de professor
 
-The build is minified and the filenames include the hashes.<br />
-Your app is ready to be deployed!
+O formulário permite informar:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- Nome completo
+- Avatar
+- Número de WhatsApp
+- Biografia
+- Matéria
+- Custo da hora/aula
+- Um ou mais intervalos de disponibilidade
 
-### `yarn eject`
+Após o envio, os dados são enviados ao endpoint `POST /classes` e o usuário é redirecionado para a página inicial.
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+### Busca de professores
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+A página de busca filtra aulas por:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+- Matéria
+- Dia da semana
+- Horário
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+Os filtros são enviados ao endpoint `GET /list-classes`. Os resultados são renderizados como cartões contendo perfil, biografia, matéria, preço e botão de contato.
 
-## Learn More
+## Estrutura
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- `src/routes.tsx`: rotas `/`, `/study` e `/give-classes`.
+- `src/pages/Landing/`: página inicial.
+- `src/pages/TeacherForm/`: cadastro de professores e horários.
+- `src/pages/TeacherList/`: filtros e lista de professores.
+- `src/components/`: campos, cabeçalhos, seletores e cartões reutilizáveis.
+- `src/services/api.ts`: configuração do Axios para a API.
+- `src/assets/styles/global.css`: estilos globais e padrão visual.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Tecnologias
+
+- React
+- TypeScript
+- React Router
+- Axios
+- CSS
+
+## Instalação e execução
+
+Com Node.js e Yarn instalados:
+
+```bash
+cd web
+yarn install
+yarn start
+```
+
+A aplicação fica disponível em `http://localhost:3000`.
+
+O frontend se comunica por padrão com `http://localhost:3333`. Essa configuração pode ser alterada em `src/services/api.ts`.
+
+## Scripts disponíveis
+
+```bash
+yarn start  # inicia o servidor de desenvolvimento
+yarn test   # executa os testes em modo interativo
+yarn build  # gera a versão de produção em build/
+```
