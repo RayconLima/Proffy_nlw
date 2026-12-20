@@ -1,2 +1,0 @@
-import Rract from 'react';
-
